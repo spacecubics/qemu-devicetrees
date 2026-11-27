@@ -1,14 +1,19 @@
 /*
  * SC-OBC V1 QEMU hardware description
  *
- * This file has no boot flash part. The board-scobc-v1-*-ps-virt.dts files
- * define SCOBC_BOOT_MEMORY for each board and include it. Rev. A has the
+ * This file has no QSPI memory parts. The board-scobc-v1-*-ps-virt.dts files
+ * define SCOBC_BOOT_MEMORY (and optionally SCOBC_HIREL_MEMORY /
+ * SCOBC_HIREL_MEMORY_SIZE) for each board and include it. Rev. A has the
  * same parts in both grades, so board-scobc-v1-reva-ps-virt.dts also
  * describes the Rev. A developer grade. Rev. B has one per grade.
  */
 
 #ifndef SCOBC_BOOT_MEMORY
 #error "SCOBC_BOOT_MEMORY is not defined, build a board-scobc-v1-*-ps-virt.dts"
+#endif
+
+#if defined(SCOBC_HIREL_MEMORY) && !defined(SCOBC_HIREL_MEMORY_SIZE)
+#error "SCOBC_HIREL_MEMORY_SIZE must be defined with SCOBC_HIREL_MEMORY"
 #endif
 
 #include "board-versal-xcve2302-ps-virt.dts"
@@ -60,6 +65,12 @@
         DI_SPI_FLASH(1, scobc_flash_bank1,
                      SCOBC_BOOT_MEMORY, 0x04000000, 0x1 0x1)
     };
+
+#ifdef SCOBC_HIREL_MEMORY
+    /* HiRel memory on CS1 of bus 0 (upper CS, lower bus) */
+    DI_SPI_FLASH(2, scobc_hirel_memory,
+                 SCOBC_HIREL_MEMORY, SCOBC_HIREL_MEMORY_SIZE, 0x1 0x0)
+#endif
 };
 
 /* Disconnect all OSPI devices */
