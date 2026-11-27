@@ -4,5 +4,8 @@
 
 /* Spansion S25FS512S NOR flash */
 #define SCOBC_BOOT_MEMORY "s25fs512s"
+/* Cypress CY15V108QSN 1 MiB F-RAM */
+#define SCOBC_HIREL_MEMORY "cy15v108qsn"
+#define SCOBC_HIREL_MEMORY_SIZE 0x00100000
 
 #include "board-scobc-v1-ps-virt.dtsi"
