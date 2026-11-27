@@ -4,5 +4,8 @@
 
 /* Avalanche AS301G208 MRAM */
 #define SCOBC_BOOT_MEMORY "as301g208"
+/* Avalanche AS3064204 8 MiB MRAM */
+#define SCOBC_HIREL_MEMORY "as3064204"
+#define SCOBC_HIREL_MEMORY_SIZE 0x00800000
 
 #include "board-scobc-v1-ps-virt.dtsi"
